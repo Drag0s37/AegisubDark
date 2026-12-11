@@ -305,7 +305,9 @@ void FrameMain::UpdateDiscordPresence() {
 }
 
 void FrameMain::OnVideoOpen(AsyncVideoProvider *provider) {
-	UpdateDiscordPresence();
+	// The project only stores the new video's path after announcing the new
+	// provider, so refresh the presence once the load has finished
+	CallAfter([this] { UpdateDiscordPresence(); });
 	if (!provider) {
 		SetDisplayMode(0, -1);
 		return;
