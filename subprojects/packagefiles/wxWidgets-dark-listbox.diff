@@ -1,0 +1,27 @@
+diff --git a/src/msw/listbox.cpp b/src/msw/listbox.cpp
+index ed52938fa7..8e67861b11 100644
+--- a/src/msw/listbox.cpp
++++ b/src/msw/listbox.cpp
+@@ -30,6 +30,7 @@
+ 
+ #include "wx/msw/private.h"
+ #include "wx/msw/dc.h"
++#include "wx/msw/private/darkmode.h"
+ 
+ #include <windowsx.h>
+ 
+@@ -81,6 +82,14 @@ bool wxListBox::Create(wxWindow *parent,
+                        const wxValidator& validator,
+                        const wxString& name)
+ {
++#if wxUSE_OWNER_DRAWN
++    // The native list box draws the selected item with light colours even in
++    // dark mode, making its (light) text unreadable: draw the items ourselves,
++    // which uses the dark mode system colours.
++    if ( wxMSWDarkMode::IsActive() )
++        style |= wxLB_OWNERDRAW;
++#endif // wxUSE_OWNER_DRAWN
++
+     // initialize base class fields
+     if ( !CreateControl(parent, id, pos, size, style, validator, name) )
+         return false;

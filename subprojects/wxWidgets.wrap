@@ -1,0 +1,6 @@
+[wrap-git]
+directory = wxWidgets
+url = https://github.com/wxWidgets/wxWidgets.git
+revision = v3.3.1
+clone-recursive = true
+diff_files = wxWidgets-dark-listbox.diff
