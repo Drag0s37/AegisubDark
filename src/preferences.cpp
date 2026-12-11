@@ -124,8 +124,6 @@ void General(wxTreebook *book, Preferences *parent) {
 
 	auto discord = p->PageSizer(_("Discord Rich Presence"));
 	p->OptionAdd(discord, _("Show activity in Discord"), "App/Discord RPC/Enabled");
-	p->OptionAdd(discord, _("Show file name"), "App/Discord RPC/Show File Name");
-	p->OptionAdd(discord, _("Image (asset key or URL)"), "App/Discord RPC/Large Image");
 
 	p->SetSizerAndFit(p->sizer);
 }

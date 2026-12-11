@@ -31,6 +31,9 @@ namespace discord_rpc {
 /// with the "aegisub" image asset)
 inline constexpr const char *kApplicationId = "592657785368477728";
 
+/// Image asset shown in the presence (fixed, not configurable)
+inline constexpr const char *kLargeImage = "aegisub";
+
 struct Presence {
 	bool enabled = false;
 	std::string client_id;   ///< Discord application ID

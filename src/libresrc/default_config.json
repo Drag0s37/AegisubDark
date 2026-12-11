@@ -10,9 +10,7 @@
 		},
 		"Call Tips" : false,
 		"Discord RPC" : {
-			"Enabled" : true,
-			"Large Image" : "aegisub",
-			"Show File Name" : true
+			"Enabled" : true
 		},
 		"First Start" : true,
 		"Hotkey Migrations" : [{"string": "placeholder since empty arrays aren't supported"}],

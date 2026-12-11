@@ -117,9 +117,7 @@ FrameMain::FrameMain()
 	BindConnection(context->subsController->AddFileSaveListener(&FrameMain::UpdateTitle, this));
 	BindConnection(context->project->AddAudioProviderListener(&FrameMain::OnAudioOpen, this));
 	BindConnection(context->project->AddVideoProviderListener(&FrameMain::OnVideoOpen, this));
-	for (const char *opt : {"App/Discord RPC/Enabled", "App/Discord RPC/Show File Name",
-	                        "App/Discord RPC/Large Image"})
-		BindConnection(OPT_SUB(opt, &FrameMain::UpdateDiscordPresence, this));
+	BindConnection(OPT_SUB("App/Discord RPC/Enabled", &FrameMain::UpdateDiscordPresence, this));
 	BindConnection(OPT_SUB("App/Theme", [this] {
 		// Native theming can only be chosen before any window exists
 		wxMessageBox(_("The new theme will be applied the next time Aegisub is started."),
@@ -281,7 +279,7 @@ void FrameMain::UpdateDiscordPresence() {
 	discord_rpc::Presence p;
 	p.enabled = OPT_GET("App/Discord RPC/Enabled")->GetBool();
 	p.client_id = discord_rpc::kApplicationId;
-	p.large_image = OPT_GET("App/Discord RPC/Large Image")->GetString();
+	p.large_image = discord_rpc::kLargeImage;
 	p.large_text = std::string("Aegisub ") + GetAegisubShortVersionString();
 
 	// Same layout as mnh48's Aegisub-DiscordRPC script:
@@ -296,10 +294,8 @@ void FrameMain::UpdateDiscordPresence() {
 
 	if (!has_video)
 		p.state = "No video file loaded yet";
-	else if (OPT_GET("App/Discord RPC/Show File Name")->GetBool())
-		p.state = "Video: " + from_wx(wxString(video.filename().wstring()));
 	else
-		p.state = "Video loaded";
+		p.state = "Video: " + from_wx(wxString(video.filename().wstring()));
 
 	discord_rpc::Update(p);
 }
